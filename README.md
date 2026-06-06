@@ -8,7 +8,7 @@ MinerU's official Docker deployment requires GPU (based on vllm). This provides 
 
 ```bash
 # 1. Clone this repo
-git clone https://github.com/YOUR_USERNAME/mineru-docker-cpu.git
+git clone https://github.com/potterwhite/mineru-docker-cpu.git
 cd mineru-docker-cpu
 
 # 2. Build the image
