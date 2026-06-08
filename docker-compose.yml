@@ -1,7 +1,9 @@
 services:
   mineru-api:
-    build: .
-    image: mineru-api:local
+    # Pre-built image (recommended). To build from source, uncomment the line below
+    # and comment out the `image` line.
+    # build: .
+    image: potterwhite/mineru-api-cpu:latest
     container_name: mineru-api
     ports:
       - "8888:8888"

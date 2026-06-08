@@ -6,13 +6,15 @@ MinerU's official Docker deployment requires GPU (based on vllm). This provides 
 
 ## Quick Start
 
+### Option A: Use pre-built image (recommended)
+
 ```bash
-# 1. Clone this repo
+# 1. Clone this repo (for docker-compose.yml)
 git clone https://github.com/potterwhite/mineru-docker-cpu.git
 cd mineru-docker-cpu
 
-# 2. Build the image
-docker compose build
+# 2. Pull the pre-built image
+docker pull potterwhite/mineru-api-cpu:latest
 
 # 3. Download pipeline models (~2.4GB)
 docker compose run --rm mineru-api mineru-models-download -s modelscope -m pipeline
@@ -21,6 +23,17 @@ docker compose run --rm mineru-api mineru-models-download -s modelscope -m pipel
 docker compose up -d
 
 # 5. Verify
+curl http://localhost:8888/health
+```
+
+### Option B: Build from source
+
+```bash
+git clone https://github.com/potterwhite/mineru-docker-cpu.git
+cd mineru-docker-cpu
+docker compose build
+docker compose run --rm mineru-api mineru-models-download -s modelscope -m pipeline
+docker compose up -d
 curl http://localhost:8888/health
 ```
 
